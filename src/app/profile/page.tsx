@@ -14,58 +14,76 @@ import {
   Sprout,
   ShieldCheck,
   Zap,
-  Award
+  Award,
+  Sword,
+  Shield,
+  Star,
+  Flame,
+  Globe,
+  Leaf
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-const BADGES = [
-  { name: "Tree Planter", icon: TreeDeciduous, date: "Joined Jan 2024", color: "bg-green-100 text-green-700" },
-  { name: "Water Conservator", icon: Droplets, date: "Mar 2024", color: "bg-blue-100 text-blue-700" },
-  { name: "Organic Hero", icon: Sprout, date: "Apr 2024", color: "bg-emerald-100 text-emerald-700" },
-  { name: "Verified Farmer", icon: ShieldCheck, date: "May 2024", color: "bg-primary/10 text-primary" },
-  { name: "Fast Learner", icon: Zap, date: "June 2024", color: "bg-yellow-100 text-yellow-700" },
+const MASTERIES = [
+  { name: "Tree Spirit", icon: TreeDeciduous, date: "Mastered Jan 2024", color: "bg-green-500", level: 5 },
+  { name: "Water Warden", icon: Droplets, date: "Advanced Mar 2024", color: "bg-blue-500", level: 3 },
+  { name: "Soil Alchemist", icon: Sprout, date: "Expert Apr 2024", color: "bg-emerald-500", level: 4 },
+  { name: "Eco Guardian", icon: ShieldCheck, date: "Elite May 2024", color: "bg-primary", level: 2 },
+  { name: "Storm Soul", icon: Zap, date: "Initiate June 2024", color: "bg-yellow-500", level: 1 },
 ];
 
 export default function ProfilePage() {
   return (
     <div className="space-y-8 animate-fade-in">
-      <Card className="border-none shadow-xl bg-gradient-to-br from-primary to-primary/80 text-primary-foreground overflow-hidden">
-        <CardContent className="p-8">
-          <div className="flex flex-col md:flex-row items-center gap-8">
-            <div className="relative">
-              <Avatar className="h-32 w-32 border-4 border-white/20 shadow-2xl">
-                <AvatarImage src="https://picsum.photos/seed/me/200/200" />
-                <AvatarFallback>JD</AvatarFallback>
+      {/* Player Header Card */}
+      <Card className="border-none shadow-2xl bg-gradient-to-br from-primary via-primary/90 to-emerald-900 text-primary-foreground overflow-hidden">
+        <CardContent className="p-10 relative">
+          <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl" />
+          
+          <div className="flex flex-col md:flex-row items-center gap-10 relative z-10">
+            <div className="relative group">
+              <div className="absolute -inset-2 bg-gradient-to-tr from-accent to-yellow-400 rounded-full blur opacity-75 group-hover:opacity-100 transition duration-1000 group-hover:duration-200 animate-pulse" />
+              <Avatar className="h-40 w-40 border-8 border-white/10 shadow-3xl relative">
+                <AvatarImage src="https://picsum.photos/seed/me/400/400" />
+                <AvatarFallback className="text-4xl">JD</AvatarFallback>
               </Avatar>
-              <div className="absolute -bottom-2 -right-2 bg-accent p-2 rounded-full border-2 border-primary shadow-lg">
-                <Award className="w-6 h-6 text-white" />
+              <div className="absolute -bottom-2 -right-2 bg-accent p-3 rounded-2xl border-4 border-emerald-900 shadow-2xl rotate-12">
+                <Trophy className="w-8 h-8 text-white" />
               </div>
             </div>
             
-            <div className="text-center md:text-left space-y-2 flex-1">
-              <div className="flex flex-col md:flex-row md:items-center gap-2 md:gap-4">
-                <h1 className="text-4xl font-black font-headline tracking-tight">John Doe</h1>
-                <Badge className="bg-white/20 hover:bg-white/30 text-white border-none w-fit self-center md:self-auto">
-                  Level 3 Expert
+            <div className="text-center md:text-left space-y-4 flex-1">
+              <div className="flex flex-col md:flex-row md:items-center gap-4">
+                <h1 className="text-5xl font-black font-headline tracking-tighter uppercase">John Doe</h1>
+                <Badge className="bg-accent hover:bg-accent/90 text-white border-none px-4 py-1 text-sm font-black uppercase tracking-widest shadow-lg">
+                  Lvl 3 Planetary Hero
                 </Badge>
               </div>
-              <div className="flex flex-wrap justify-center md:justify-start gap-4 text-white/80 text-sm">
-                <div className="flex items-center gap-1">
-                  <MapPin className="w-4 h-4" /> Oregon, USA
+              
+              <div className="flex flex-wrap justify-center md:justify-start gap-6 text-white/80 text-xs font-black uppercase tracking-widest">
+                <div className="flex items-center gap-2">
+                  <MapPin className="w-4 h-4 text-accent" /> Oregon Sector
                 </div>
-                <div className="flex items-center gap-1">
-                  <Calendar className="w-4 h-4" /> Member since Jan 2024
+                <div className="flex items-center gap-2">
+                  <Calendar className="w-4 h-4 text-accent" /> Cycle 01 Survivor
+                </div>
+                <div className="flex items-center gap-2">
+                  <Flame className="w-4 h-4 text-orange-400" /> 12 Day Streak
                 </div>
               </div>
-              <p className="max-w-md text-white/90 font-medium">
-                Passionate about urban gardening and regenerating local biodiversity. Currently working on a forest garden project.
+
+              <p className="max-w-lg text-white/90 font-medium text-lg leading-relaxed italic">
+                "Restoring the biosphere one sapling at a time. Specializing in urban permaculture and soil revitalization."
               </p>
             </div>
 
-            <div className="flex flex-col gap-2 w-full md:w-auto">
-              <Button variant="secondary" className="font-bold gap-2">
-                <Settings className="w-4 h-4" />
-                Edit Profile
+            <div className="flex flex-col gap-3 w-full md:w-auto">
+              <Button variant="secondary" className="font-black uppercase tracking-widest h-12 gap-2 shadow-2xl hover:scale-105 transition-transform">
+                <Settings className="w-5 h-5" />
+                Customize Avatar
+              </Button>
+              <Button variant="outline" className="font-black uppercase tracking-widest h-12 border-white/20 text-white hover:bg-white/10">
+                <Globe className="w-5 h-5 mr-2" /> Global Stats
               </Button>
             </div>
           </div>
@@ -73,84 +91,122 @@ export default function ProfilePage() {
       </Card>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <div className="md:col-span-2 space-y-8">
+        <div className="md:col-span-2 space-y-10">
+          {/* Inventory/Skill Tree section */}
           <section>
-            <h2 className="text-2xl font-bold font-headline mb-4">Milestones & Achievements</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {BADGES.map((badge, i) => (
-                <Card key={i} className="hover:scale-105 transition-transform cursor-pointer border-primary/10">
-                  <CardContent className="p-4 flex items-center gap-4">
-                    <div className={`p-3 rounded-xl ${badge.color}`}>
-                      <badge.icon className="w-6 h-6" />
+            <div className="flex items-center justify-between mb-6">
+              <h2 className="text-3xl font-black font-headline uppercase tracking-tight text-primary">Skill Masteries</h2>
+              <Badge variant="outline" className="border-primary/20 text-primary font-black uppercase text-[10px]">5/50 Unlocked</Badge>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {MASTERIES.map((badge, i) => (
+                <Card key={i} className="hover:scale-105 transition-all cursor-pointer border-2 border-primary/5 shadow-lg group relative overflow-hidden">
+                  <div className={`absolute top-0 right-0 w-16 h-16 ${badge.color} opacity-5 -translate-y-1/2 translate-x-1/2 rounded-full`} />
+                  <CardContent className="p-5 flex flex-col gap-4">
+                    <div className="flex items-center justify-between">
+                      <div className={`p-4 rounded-2xl ${badge.color} text-white shadow-xl group-hover:rotate-6 transition-transform`}>
+                        <badge.icon className="w-7 h-7" />
+                      </div>
+                      <div className="text-right">
+                        <div className="text-[10px] font-black uppercase text-muted-foreground tracking-widest">Rank</div>
+                        <div className="text-xl font-black text-primary">{badge.level}</div>
+                      </div>
                     </div>
                     <div>
-                      <h3 className="font-bold text-sm">{badge.name}</h3>
-                      <p className="text-[10px] text-muted-foreground uppercase tracking-widest">{badge.date}</p>
+                      <h3 className="font-black text-lg uppercase tracking-tight">{badge.name}</h3>
+                      <p className="text-[10px] text-muted-foreground uppercase tracking-widest font-bold">{badge.date}</p>
                     </div>
+                    <Progress value={badge.level * 20} className="h-2" />
                   </CardContent>
                 </Card>
               ))}
             </div>
           </section>
 
+          {/* Activity Feed / Battle Log */}
           <section>
-             <h2 className="text-2xl font-bold font-headline mb-4">Recent Activity</h2>
+             <h2 className="text-3xl font-black font-headline uppercase tracking-tight text-primary mb-6">Mission Logs</h2>
              <div className="space-y-4">
                 {[
-                  { action: "Completed 'Plant a Tree' task", time: "2 days ago", points: "+100" },
-                  { action: "Watched 'The Basics of Soil Health' video", time: "5 days ago", points: "+10" },
-                  { action: "Unlocked 'Water Conservator' badge", time: "1 week ago", points: "Milestone" },
+                  { action: "Completed 'Tree Spirit' Quest", time: "2 days ago", points: "+250 XP", icon: Star, color: "text-yellow-500" },
+                  { action: "Studied 'Soil Wisdom' Scrolls", time: "5 days ago", points: "+10 XP", icon: Zap, color: "text-blue-500" },
+                  { action: "Earned 'Water Warden' Rank 3", time: "1 week ago", points: "RANK UP", icon: Award, color: "text-accent" },
                 ].map((act, i) => (
-                  <div key={i} className="flex items-center justify-between p-4 bg-card rounded-lg border border-primary/5 shadow-sm">
-                    <div>
-                      <p className="font-medium">{act.action}</p>
-                      <p className="text-xs text-muted-foreground">{act.time}</p>
+                  <div key={i} className="group flex items-center justify-between p-6 bg-card rounded-2xl border-2 border-primary/5 shadow-md hover:border-primary/20 transition-all">
+                    <div className="flex items-center gap-4">
+                      <div className={`p-3 bg-muted rounded-xl ${act.color}`}>
+                        <act.icon className="w-5 h-5" />
+                      </div>
+                      <div>
+                        <p className="font-black uppercase text-sm tracking-tight">{act.action}</p>
+                        <p className="text-xs text-muted-foreground font-bold uppercase tracking-widest">{act.time}</p>
+                      </div>
                     </div>
-                    <span className="font-bold text-accent">{act.points}</span>
+                    <span className={`font-black uppercase tracking-tighter text-lg ${act.points === 'RANK UP' ? 'text-accent animate-pulse' : 'text-primary'}`}>
+                      {act.points}
+                    </span>
                   </div>
                 ))}
              </div>
           </section>
         </div>
 
+        {/* Side Stats Panel */}
         <div className="space-y-8">
-          <Card>
+          <Card className="border-4 border-primary/10 shadow-2xl relative overflow-hidden">
+            <div className="absolute top-0 left-0 w-full h-2 bg-accent" />
             <CardHeader>
-              <CardTitle className="text-lg">Experience Points</CardTitle>
-              <CardDescription>Track your progress to the next level.</CardDescription>
+              <CardTitle className="text-xl font-black uppercase tracking-tight flex items-center gap-2">
+                <Sword className="w-5 h-5 text-primary" /> Character Level
+              </CardTitle>
             </CardHeader>
-            <CardContent className="space-y-6">
-              <div className="text-center">
-                <span className="text-5xl font-black text-primary">450</span>
-                <span className="text-muted-foreground font-bold ml-1">/ 600</span>
+            <CardContent className="space-y-8">
+              <div className="text-center relative">
+                <div className="text-7xl font-black text-primary tracking-tighter">450</div>
+                <div className="text-muted-foreground font-black text-xs uppercase tracking-[0.2em] -mt-2">XP POINTS</div>
               </div>
-              <Progress value={75} className="h-3" />
-              <div className="flex justify-between text-sm">
-                <span className="text-muted-foreground">Expert Level 3</span>
-                <span className="text-primary font-bold">150 to go!</span>
+              <div className="space-y-2">
+                <div className="flex justify-between text-[10px] font-black uppercase tracking-widest text-muted-foreground">
+                  <span>Power Level 3</span>
+                  <span>150 XP to Next Rank</span>
+                </div>
+                <Progress value={75} className="h-4 rounded-full" />
+              </div>
+              <div className="bg-primary/5 p-4 rounded-xl border border-primary/10">
+                <p className="text-[10px] font-black uppercase tracking-widest text-center text-primary/60">Season 1 End Countdown</p>
+                <p className="text-2xl font-black text-center mt-1">14:02:45:12</p>
               </div>
             </CardContent>
           </Card>
 
-          <Card className="bg-accent/5 border-accent/20">
+          <Card className="bg-emerald-950 text-white shadow-2xl relative border-none">
+            <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent pointer-events-none" />
             <CardHeader>
-              <CardTitle className="text-lg text-primary flex items-center gap-2">
-                <Leaf className="w-5 h-5 text-accent" />
-                Sustainability Impact
+              <CardTitle className="text-xl font-black uppercase tracking-tight flex items-center gap-2">
+                <Leaf className="w-6 h-6 text-accent" /> Environmental Impact
               </CardTitle>
             </CardHeader>
-            <CardContent className="space-y-4">
-               <div className="flex justify-between items-center">
-                  <span className="text-sm">CO2 Sequestered</span>
-                  <span className="font-bold">12.5 kg</span>
+            <CardContent className="space-y-6">
+               <div className="space-y-1">
+                  <div className="flex justify-between items-center text-[10px] font-black uppercase tracking-widest text-white/60">
+                    <span>CO2 Sequestered</span>
+                    <span className="text-accent">12.5 kg</span>
+                  </div>
+                  <Progress value={60} className="h-1.5 bg-white/10" />
                </div>
-               <div className="flex justify-between items-center">
-                  <span className="text-sm">Water Saved</span>
-                  <span className="font-bold">2,100 L</span>
+               <div className="space-y-1">
+                  <div className="flex justify-between items-center text-[10px] font-black uppercase tracking-widest text-white/60">
+                    <span>Water Saved</span>
+                    <span className="text-accent">2,100 L</span>
+                  </div>
+                  <Progress value={85} className="h-1.5 bg-white/10" />
                </div>
-               <div className="flex justify-between items-center">
-                  <span className="text-sm">Organic Waste Diverted</span>
-                  <span className="font-bold">45 kg</span>
+               <div className="space-y-1">
+                  <div className="flex justify-between items-center text-[10px] font-black uppercase tracking-widest text-white/60">
+                    <span>Waste Diverted</span>
+                    <span className="text-accent">45 kg</span>
+                  </div>
+                  <Progress value={40} className="h-1.5 bg-white/10" />
                </div>
             </CardContent>
           </Card>
