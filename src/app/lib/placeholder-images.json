@@ -1,0 +1,41 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "tree-planting",
+      "description": "Person planting a small tree sapling",
+      "imageUrl": "https://picsum.photos/seed/tree1/800/600",
+      "imageHint": "tree planting"
+    },
+    {
+      "id": "water-conservation",
+      "description": "Drip irrigation system in a garden",
+      "imageUrl": "https://picsum.photos/seed/water1/800/600",
+      "imageHint": "water conservation"
+    },
+    {
+      "id": "composting",
+      "description": "Organic waste in a compost bin",
+      "imageUrl": "https://picsum.photos/seed/compost1/800/600",
+      "imageHint": "composting organic"
+    },
+    {
+      "id": "natural-pest-control",
+      "description": "Ladybug on a leaf in a garden",
+      "imageUrl": "https://picsum.photos/seed/pest1/800/600",
+      "imageHint": "natural farming"
+    },
+    {
+      "id": "education-soil",
+      "description": "Healthy dark soil in hands",
+      "imageUrl": "https://picsum.photos/seed/soil1/800/600",
+      "imageHint": "healthy soil"
+    },
+    {
+      "id": "education-biodiversity",
+      "description": "Lush green diverse farm field",
+      "imageUrl": "https://picsum.photos/seed/bio1/800/600",
+      "imageHint": "farm biodiversity"
+    }
+  ]
+}
