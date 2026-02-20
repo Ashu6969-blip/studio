@@ -21,21 +21,35 @@ import {
 import Link from "next/link";
 import Image from "next/image";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
+import { useUser, useDoc, useMemoFirebase } from "@/firebase";
+import { doc, Firestore } from "firebase/firestore";
+import { useRouter } from "next/navigation";
 
 export default function Dashboard() {
-  const [isMounted, setIsMounted] = useState(false);
-  const [stats, setStats] = useState({
-    points: 450,
-    level: 3,
-    nextLevel: 600,
-    tasksCompleted: 12,
-    streak: 5,
-    globalRank: 1284
-  });
+  const { user, isUserLoading } = useUser();
+  const router = useRouter();
+  
+  const userDocRef = useMemoFirebase(() => {
+    if (!user) return null;
+    return doc(user.auth.app.getFirestore(), "users", user.uid);
+  }, [user]);
+
+  const { data: userData, isLoading: isUserDataLoading } = useDoc(userDocRef);
 
   useEffect(() => {
-    setIsMounted(true);
-  }, []);
+    if (!isUserLoading && !user) {
+      router.push("/login");
+    }
+  }, [user, isUserLoading, router]);
+
+  const stats = {
+    points: userData?.totalPoints || 0,
+    level: Math.floor((userData?.totalPoints || 0) / 200) + 1,
+    nextLevel: (Math.floor((userData?.totalPoints || 0) / 200) + 1) * 200,
+    tasksCompleted: userData?.tasksCompleted || 0,
+    streak: userData?.streak || 0,
+    globalRank: userData?.rank || "TBD"
+  };
 
   const dailyQuests = [
     {
@@ -58,7 +72,11 @@ export default function Dashboard() {
     }
   ];
 
-  if (!isMounted) return null;
+  if (isUserLoading || isUserDataLoading) return (
+    <div className="flex items-center justify-center min-h-[50vh]">
+      <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
+    </div>
+  );
 
   return (
     <div className="space-y-8 animate-fade-in">
@@ -67,7 +85,7 @@ export default function Dashboard() {
           <h1 className="text-4xl font-black font-headline tracking-tight text-primary uppercase">Player Hub</h1>
           <p className="text-muted-foreground mt-1 flex items-center gap-2">
             <Globe className="w-4 h-4 text-accent" /> 
-            Global Guardian Status: <span className="text-foreground font-bold">Active</span>
+            Global Guardian Status: <span className="text-foreground font-bold">{user ? "Active" : "Scanning..."}</span>
           </p>
         </div>
         <div className="flex gap-4">
@@ -98,7 +116,7 @@ export default function Dashboard() {
           </CardHeader>
           <CardContent>
             <div className="space-y-3">
-              <Progress value={(stats.points / stats.nextLevel) * 100} className="h-3 bg-white/20" />
+              <Progress value={((stats.points % 200) / 200) * 100} className="h-3 bg-white/20" />
               <div className="flex justify-between text-xs font-bold">
                 <span>PROGRESS TO LEVEL {stats.level + 1}</span>
                 <span>{stats.nextLevel - stats.points} XP REMAINING</span>
@@ -164,7 +182,6 @@ export default function Dashboard() {
                       alt={quest.title} 
                       fill 
                       className="object-cover transition-transform group-hover:scale-105"
-                      data-ai-hint="sustainable farming composting"
                     />
                   )}
                   <div className="absolute top-4 right-4 bg-accent text-white px-3 py-1 rounded-full text-xs font-black shadow-2xl tracking-tighter uppercase">

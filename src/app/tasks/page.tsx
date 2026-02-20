@@ -34,6 +34,8 @@ import Image from "next/image";
 import { verifyTaskCompletion } from "@/ai/flows/verify-task-completion";
 import { useToast } from "@/hooks/use-toast";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
+import { useUser, useFirestore, addDocumentNonBlocking, updateDocumentNonBlocking } from "@/firebase";
+import { collection, doc, increment } from "firebase/firestore";
 
 const QUESTS = [
   {
@@ -80,6 +82,8 @@ const QUESTS = [
 
 export default function TasksPage() {
   const { toast } = useToast();
+  const { user } = useUser();
+  const db = useFirestore();
   const [loading, setLoading] = useState<string | null>(null);
   const [selectedTask, setSelectedTask] = useState<typeof QUESTS[0] | null>(null);
   const [description, setDescription] = useState("");
@@ -98,7 +102,7 @@ export default function TasksPage() {
   };
 
   const handleSubmit = async () => {
-    if (!selectedTask || !description || !photo) return;
+    if (!selectedTask || !description || !photo || !user) return;
     
     setLoading(selectedTask.id);
     try {
@@ -108,6 +112,24 @@ export default function TasksPage() {
       });
 
       if (result.isVerified) {
+        // Save to Firestore
+        const submissionsRef = collection(db, "task_submissions");
+        addDocumentNonBlocking(submissionsRef, {
+          userId: user.uid,
+          sustainableTaskId: selectedTask.id,
+          submissionDate: new Date().toISOString(),
+          description,
+          status: "Verified",
+          verifierNotes: result.reason
+        });
+
+        // Update user points
+        const userRef = doc(db, "users", user.uid);
+        updateDocumentNonBlocking(userRef, {
+          totalPoints: increment(selectedTask.xp),
+          tasksCompleted: increment(1)
+        });
+
         toast({
           title: "Quest Completed!",
           description: `Legendary! You earned ${selectedTask.points} points and ${selectedTask.xp} XP. ${result.reason}`,
@@ -139,10 +161,6 @@ export default function TasksPage() {
           <p className="text-muted-foreground mt-1 flex items-center gap-2">
             <Sword className="w-4 h-4 text-accent" /> Prove your skills to the world.
           </p>
-        </div>
-        <div className="flex gap-2 bg-muted/50 p-1 rounded-xl border border-primary/10 shadow-inner">
-          <Button variant="ghost" size="sm" className="bg-primary text-white font-black uppercase text-[10px] tracking-widest px-4">Available</Button>
-          <Button variant="ghost" size="sm" className="font-black uppercase text-[10px] tracking-widest px-4 opacity-50">Completed</Button>
         </div>
       </header>
 
@@ -272,19 +290,6 @@ export default function TasksPage() {
             </CardFooter>
           </Card>
         ))}
-      </div>
-
-      <div className="bg-card rounded-2xl p-8 border-4 border-dashed border-primary/10 flex flex-col md:flex-row items-center gap-8 shadow-inner">
-        <div className="bg-white p-6 rounded-2xl shadow-2xl ring-4 ring-primary/5">
-          <AlertCircle className="w-14 h-14 text-primary" />
-        </div>
-        <div>
-          <h3 className="text-2xl font-black font-headline text-primary uppercase tracking-tight">Rules of Engagement</h3>
-          <p className="text-muted-foreground text-sm mt-2 max-w-2xl font-medium leading-relaxed">
-            High-quality evidence leads to <span className="text-primary font-bold">bonus rewards</span>. False reports may lead to 
-            <span className="text-red-500 font-bold"> XP decay</span>. Be truthful, guardian.
-          </p>
-        </div>
       </div>
     </div>
   );
