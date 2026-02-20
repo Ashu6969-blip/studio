@@ -24,4 +24,20 @@ PlanetCare is a gamified web application built with Next.js and Firebase, design
 3. **Configuration**: Add your Firebase configuration to `src/firebase/config.ts`.
 4. **Run the development server**: `npm run dev`
 
+## GitHub Upload Instructions
+
+To upload this project to your own GitHub repository:
+
+1. Create a new repository on GitHub.
+2. Open your terminal in this project's root directory.
+3. Run the following commands:
+   ```bash
+   git init
+   git add .
+   git commit -m "Initial commit: Gamified PlanetCare Prototype"
+   git branch -M main
+   git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPO_NAME.git
+   git push -u origin main
+   ```
+
 Nurturing the earth, one task at a time.
