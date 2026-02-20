@@ -2,15 +2,19 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { 
   Leaf, 
   Trophy, 
   BookOpen, 
   BarChart2, 
-  User 
+  User,
+  LogOut
 } from "lucide-react";
+import { useUser, useAuth } from "@/firebase";
+import { Button } from "@/components/ui/button";
+import { signOut } from "firebase/auth";
 
 const navItems = [
   { name: "Dashboard", href: "/", icon: Leaf },
@@ -22,6 +26,14 @@ const navItems = [
 
 export function Navbar() {
   const pathname = usePathname();
+  const router = useRouter();
+  const { user } = useUser();
+  const auth = useAuth();
+
+  const handleSignOut = async () => {
+    await signOut(auth);
+    router.push("/login");
+  };
 
   return (
     <nav className="sticky top-0 z-40 w-full border-b bg-card/80 backdrop-blur-md">
@@ -51,13 +63,29 @@ export function Navbar() {
               {item.name}
             </Link>
           ))}
+          {user && (
+            <Button 
+              variant="ghost" 
+              size="sm" 
+              onClick={handleSignOut}
+              className="ml-2 text-muted-foreground hover:text-destructive flex items-center gap-2"
+            >
+              <LogOut className="w-4 h-4" />
+              Sign Out
+            </Button>
+          )}
         </div>
 
-        {/* Mobile menu could go here, for brevity using simple flex for now */}
+        {/* Mobile menu simple view */}
         <div className="md:hidden flex items-center gap-4">
           <Link href="/profile" className="p-2 bg-muted rounded-full">
             <User className="w-5 h-5 text-primary" />
           </Link>
+          {user && (
+            <Button variant="ghost" size="icon" onClick={handleSignOut}>
+              <LogOut className="w-5 h-5 text-muted-foreground" />
+            </Button>
+          )}
         </div>
       </div>
     </nav>
