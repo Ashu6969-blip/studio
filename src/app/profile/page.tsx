@@ -20,7 +20,8 @@ import {
   Star,
   Flame,
   Globe,
-  Leaf
+  Leaf,
+  Trophy
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
