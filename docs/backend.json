@@ -1,0 +1,316 @@
+{
+  "entities": {
+    "User": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "User",
+      "type": "object",
+      "description": "Represents a user within the PlanetCare application, tracking their points and achievements.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the User entity."
+        },
+        "username": {
+          "type": "string",
+          "description": "The user's chosen unique username."
+        },
+        "email": {
+          "type": "string",
+          "description": "The user's email address.",
+          "format": "email"
+        },
+        "totalPoints": {
+          "type": "number",
+          "description": "The total number of points accumulated by the user from completing sustainable tasks."
+        },
+        "badgeIds": {
+          "type": "array",
+          "description": "References to Badges earned by this user. (Relationship: User N:N Badge)",
+          "items": {
+            "type": "string"
+          }
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the user account was created.",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the user account was last updated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "username",
+        "email",
+        "totalPoints",
+        "createdAt"
+      ]
+    },
+    "SustainableTask": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "SustainableTask",
+      "type": "object",
+      "description": "Defines a specific sustainable farming task that users can complete to earn points.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the SustainableTask entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the sustainable task."
+        },
+        "description": {
+          "type": "string",
+          "description": "A detailed description of what the task entails and its environmental benefits."
+        },
+        "pointsAwarded": {
+          "type": "number",
+          "description": "The number of points a user receives for successfully completing this task."
+        },
+        "category": {
+          "type": "string",
+          "description": "The category of the task (e.g., 'Water Conservation', 'Soil Health', 'Biodiversity')."
+        },
+        "difficultyLevel": {
+          "type": "string",
+          "description": "The perceived difficulty level of the task (e.g., 'Easy', 'Medium', 'Hard')."
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "URL to an image illustrating the task.",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "pointsAwarded",
+        "category"
+      ]
+    },
+    "TaskSubmission": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "TaskSubmission",
+      "type": "object",
+      "description": "Records a user's attempt to complete a SustainableTask, including evidence and verification status.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the TaskSubmission entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to the User who submitted this task. (Relationship: User 1:N TaskSubmission)"
+        },
+        "sustainableTaskId": {
+          "type": "string",
+          "description": "Reference to the SustainableTask that was submitted. (Relationship: SustainableTask 1:N TaskSubmission)"
+        },
+        "submissionDate": {
+          "type": "string",
+          "description": "Timestamp when the user submitted the task for verification.",
+          "format": "date-time"
+        },
+        "description": {
+          "type": "string",
+          "description": "A description provided by the user about their task completion."
+        },
+        "evidencePhotoUrls": {
+          "type": "array",
+          "description": "An array of URLs to photos or other media provided by the user as evidence of completion.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "status": {
+          "type": "string",
+          "description": "The current verification status of the submission (e.g., 'Pending', 'Verified', 'Rejected')."
+        },
+        "verificationDate": {
+          "type": "string",
+          "description": "Timestamp when the submission was verified or rejected.",
+          "format": "date-time"
+        },
+        "verifierNotes": {
+          "type": "string",
+          "description": "Notes or feedback from the verifier (e.g., LLM output, admin comments) regarding the submission."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "sustainableTaskId",
+        "submissionDate",
+        "status"
+      ]
+    },
+    "Badge": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Badge",
+      "type": "object",
+      "description": "Represents an achievement badge that users can earn by accumulating points or completing milestones.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Badge entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the badge."
+        },
+        "description": {
+          "type": "string",
+          "description": "A description of what the badge represents and how it is earned."
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "URL to the image or icon representing the badge.",
+          "format": "uri"
+        },
+        "pointsRequired": {
+          "type": "number",
+          "description": "The total points a user needs to accumulate to earn this badge."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "pointsRequired"
+      ]
+    },
+    "EducationalContent": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "EducationalContent",
+      "type": "object",
+      "description": "Provides informational and educational resources on sustainable farming practices.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the EducationalContent entity."
+        },
+        "title": {
+          "type": "string",
+          "description": "The title of the educational content."
+        },
+        "contentBody": {
+          "type": "string",
+          "description": "The main text or transcript of the educational content."
+        },
+        "contentType": {
+          "type": "string",
+          "description": "The type of content (e.g., 'Article', 'Video', 'Infographic')."
+        },
+        "mediaUrl": {
+          "type": "string",
+          "description": "URL to associated media, such as a video link or an infographic image.",
+          "format": "uri"
+        },
+        "category": {
+          "type": "string",
+          "description": "The category of the content (e.g., 'Soil Health', 'Water Management', 'Pest Control')."
+        },
+        "publicationDate": {
+          "type": "string",
+          "description": "The date when the educational content was published.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "contentBody",
+        "contentType",
+        "publicationDate"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Stores individual user profiles, including points, earned badges, and account metadata. User data is private to the owner, with limited public read access for username and totalPoints for the leaderboard. The '{userId}' parameter is the user's authentication UID. This path ensures authorization independence for user-owned data."
+        }
+      },
+      {
+        "path": "/sustainable_tasks",
+        "definition": {
+          "entityName": "SustainableTask",
+          "schema": {
+            "$ref": "#/backend/entities/SustainableTask"
+          },
+          "description": "Global collection of all available sustainable farming tasks. This collection is publicly readable by all users and writable only by administrators, ensuring a homogeneous security posture for all documents within."
+        }
+      },
+      {
+        "path": "/task_submissions/{submissionId}",
+        "definition": {
+          "entityName": "TaskSubmission",
+          "schema": {
+            "$ref": "#/backend/entities/TaskSubmission"
+          },
+          "description": "Records user submissions for sustainable tasks, including evidence and verification status. Each document includes the `userId` field, denormalizing ownership for authorization independence. Users can create and read their own submissions, while administrators (or LLM verifiers) can read all and update 'Pending' submissions.",
+          "params": [
+            {
+              "name": "submissionId",
+              "description": "Unique identifier for a task submission."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/badges",
+        "definition": {
+          "entityName": "Badge",
+          "schema": {
+            "$ref": "#/backend/entities/Badge"
+          },
+          "description": "Global collection of all achievement badges that users can earn. This collection is publicly readable by all users and writable only by administrators, maintaining a homogeneous security posture."
+        }
+      },
+      {
+        "path": "/educational_content",
+        "definition": {
+          "entityName": "EducationalContent",
+          "schema": {
+            "$ref": "#/backend/entities/EducationalContent"
+          },
+          "description": "Global collection of educational resources and farming tips. This content is publicly readable by all users and writable only by administrators, ensuring consistent access requirements."
+        }
+      },
+      {
+        "path": "/roles_admin/{uid}",
+        "definition": {
+          "entityName": "Role",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "A sentinel collection for defining administrative roles. The existence of a document at this path indicates that the corresponding UID has administrative privileges. Used for Database Access Control (DBAC) through 'Existence over Content' for various write operations.",
+          "params": [
+            {
+              "name": "uid",
+              "description": "The User ID (UID) of the administrator."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The recommended Firestore structure prioritizes Authorization Independence, Structural Segregation, and adherence to Query Access Patterns (QAPs) to ensure security and simplify rules.User data is stored in `/users/{userId}`, leveraging path-based ownership for strong security where `request.auth.uid` must match `{userId}` for write operations. This collection also supports public read access for specific fields (username, totalPoints) to facilitate the global leaderboard without exposing sensitive user information.Static, global data such as `SustainableTask` definitions, `Badge` definitions, and `EducationalContent` are housed in top-level collections (`/sustainable_tasks`, `/badges`, `/educational_content`). These collections share a homogeneous security posture: publicly readable by all users, with write access restricted to administrators. This structural segregation simplifies security rules, as there's no mixing of access requirements within these collections.The `TaskSubmission` entity, which represents a user's attempt to complete a task and requires verification, is placed in a top-level collection `/task_submissions/{submissionId}`. This choice is critical for supporting QAPs and Authorization Independence:1.  **Authorization Independence:** Each `TaskSubmission` document explicitly includes the `userId` field (e.g., `resource.data.userId`). This denormalized ownership information allows security rules to directly check `resource.data.userId == request.auth.uid` without needing to perform expensive and non-atomic `get()` operations on a parent `User` document. This is crucial for enabling atomic operations and simplifying rule logic.2.  **QAPs:** The top-level `task_submissions` collection allows for efficient and secure `list` operations for both users and verifiers. Users can securely query their own submissions using `db.collection('task_submissions').where('userId', '==', request.auth.uid)`. Similarly, verifiers (identified by their presence in the `/roles_admin` collection) can efficiently query all pending submissions using `db.collection('task_submissions').where('status', '==', 'Pending')`. These client-side `where` clauses ensure that queries are pre-filtered, and security rules only validate the authorization for the requested data, rather than acting as filters themselves.Administrative roles are managed via a dedicated, top-level collection `/roles_admin/{uid}`. The mere existence of a document at this path grants admin privileges to the corresponding UID, adhering to the 'Existence over Content' principle for global roles (DBAC).Overall, this design promotes clarity, simplifies security rule development, and ensures scalable data access for all defined features."
+  }
+}

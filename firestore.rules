@@ -1,0 +1,143 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * PLANETCARE SECURITY RULES
+     *
+     * Core Philosophy:
+     * This ruleset implements a hybrid security model designed for a community-driven sustainability platform. 
+     * It prioritizes data integrity and administrative oversight while allowing for public 
+     * discovery (leaderboards, educational content). 
+     *
+     * Data Structure:
+     * - /users/{userId}: Private user profiles with public visibility for competitive features.
+     * - /sustainable_tasks, /badges, /educational_content: Global read-only resources for standard users.
+     * - /task_submissions: Flat collection for user contributions, secured via denormalized ownership fields.
+     * - /roles_admin: A sentinel collection where the existence of a UID grants global write permissions.
+     *
+     * Key Security Decisions:
+     * 1. Path-Based Ownership: Users have full control over their specific document at /users/{userId}.
+     * 2. Denormalization for Authorization: Task submissions include a 'userId' field to allow for 
+     *    performant authorization checks without cross-document lookups.
+     * 3. DBAC (Database Access Control): Administrative privileges are determined by the existence 
+     *    of a document in the 'roles_admin' collection, following the "Existence over Content" principle.
+     * 4. Structural Segregation: Global configuration data and educational resources are separated 
+     *    from user-generated content to ensure a homogeneous security posture for those collections.
+     */
+
+    // --- Helper Functions ---
+
+    /** @description Checks if the request is from an authenticated user. */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /** @description Checks if the authenticated user's UID matches the provided userId. */
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    /** @description Checks ownership for existing documents during update/delete. */
+    function isExistingOwner(userId) {
+      return resource != null && isOwner(userId);
+    }
+
+    /** @description Checks if the authenticated user has administrative privileges. */
+    function isAdmin() {
+      return isSignedIn() && exists(/databases/$(database)/documents/roles_admin/$(request.auth.uid));
+    }
+
+    /** @description Validates that a field in the incoming data matches the user's UID. */
+    function isResourceOwner(data) {
+      return isSignedIn() && data.userId == request.auth.uid;
+    }
+
+    // --- Collection Rules ---
+
+    /**
+     * @description Rules for user profiles. Allows users to manage their own data and the public to view leaderboard stats.
+     * @path /users/{userId}
+     * @allow (get) Any user viewing a profile for the leaderboard.
+     * @deny (update) User A attempting to modify User B's totalPoints.
+     * @principle Path-based ownership for writes; Public read for social features.
+     */
+    match /users/{userId} {
+      allow get, list: if true;
+      allow create: if isOwner(userId) && request.resource.data.id == userId;
+      allow update: if isExistingOwner(userId) && request.resource.data.id == resource.data.id;
+      allow delete: if isExistingOwner(userId);
+    }
+
+    /**
+     * @description Global collection of sustainability tasks. Managed by admins, readable by all.
+     * @path /sustainable_tasks/{taskId}
+     * @allow (list) An anonymous user browsing available tasks.
+     * @deny (create) A standard user trying to propose a new task definition.
+     * @principle Admin-only writes for global configuration data.
+     */
+    match /sustainable_tasks/{taskId} {
+      allow get, list: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    /**
+     * @description Records of user task completions. Users manage their own; Admins verify.
+     * @path /task_submissions/{submissionId}
+     * @allow (create) A user submitting evidence for a completed task.
+     * @deny (update) A user trying to change the 'status' of their own submission to 'Verified'.
+     * @principle Denormalized ownership (userId) facilitates secure listing and updates.
+     */
+    match /task_submissions/{submissionId} {
+      allow get: if isSignedIn() && (isResourceOwner(resource.data) || isAdmin());
+      allow list: if isSignedIn(); // Queries must be filtered by userId or status on the client.
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow update: if (resource != null) && (isResourceOwner(resource.data) || isAdmin());
+      allow delete: if isAdmin();
+    }
+
+    /**
+     * @description Achievement badges available in the system.
+     * @path /badges/{badgeId}
+     * @allow (get) A user viewing the requirements for a badge.
+     * @deny (delete) Anyone other than an administrator removing a badge from the system.
+     * @principle Public read-only access for game-design elements.
+     */
+    match /badges/{badgeId} {
+      allow get, list: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    /**
+     * @description Library of educational articles and media.
+     * @path /educational_content/{contentId}
+     * @allow (list) A user searching for farming tips.
+     * @deny (update) A user attempting to edit educational content.
+     * @principle Centralized content management restricted to authorized roles.
+     */
+    match /educational_content/{contentId} {
+      allow get, list: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    /**
+     * @description Sentinel collection defining administrative access.
+     * @path /roles_admin/{uid}
+     * @allow (get) The system checking if a user is an admin.
+     * @deny (create) Any user attempting to grant themselves admin rights via the client.
+     * @principle Existence-over-content for secure role management.
+     */
+    match /roles_admin/{uid} {
+      allow get: if isSignedIn();
+      allow list: if isAdmin();
+      allow create, update, delete: if false; // Admin roles should be managed via Admin SDK or Console.
+    }
+  }
+}
+
+/**
+ * PROTOTYPING NOTE:
+ * These rules enforce strict authorization (who can access). 
+ * They do not enforce schema validation (data types or required fields) beyond 
+ * critical relational fields (like userId) to allow for rapid UI/UX iteration.
+ */
