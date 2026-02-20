@@ -1,6 +1,7 @@
 
 "use client";
 
+import { useEffect } from "react";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { Progress } from "@/components/ui/progress";
@@ -24,6 +25,9 @@ import {
   Trophy
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useUser, useDoc, useMemoFirebase } from "@/firebase";
+import { doc } from "firebase/firestore";
+import { useRouter } from "next/navigation";
 
 const MASTERIES = [
   { name: "Tree Spirit", icon: TreeDeciduous, date: "Mastered Jan 2024", color: "bg-green-500", level: 5 },
@@ -34,9 +38,30 @@ const MASTERIES = [
 ];
 
 export default function ProfilePage() {
+  const { user, isUserLoading } = useUser();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (!isUserLoading && !user) {
+      router.push("/login");
+    }
+  }, [user, isUserLoading, router]);
+
+  const userDocRef = useMemoFirebase(() => {
+    if (!user) return null;
+    return doc(user.auth.app.getFirestore(), "users", user.uid);
+  }, [user]);
+
+  const { data: userData, isLoading: isUserDataLoading } = useDoc(userDocRef);
+
+  if (isUserLoading || isUserDataLoading) return (
+    <div className="flex items-center justify-center min-h-[50vh]">
+      <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
+    </div>
+  );
+
   return (
     <div className="space-y-8 animate-fade-in">
-      {/* Player Header Card */}
       <Card className="border-none shadow-2xl bg-gradient-to-br from-primary via-primary/90 to-emerald-900 text-primary-foreground overflow-hidden">
         <CardContent className="p-10 relative">
           <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl" />
@@ -45,8 +70,8 @@ export default function ProfilePage() {
             <div className="relative group">
               <div className="absolute -inset-2 bg-gradient-to-tr from-accent to-yellow-400 rounded-full blur opacity-75 group-hover:opacity-100 transition duration-1000 group-hover:duration-200 animate-pulse" />
               <Avatar className="h-40 w-40 border-8 border-white/10 shadow-3xl relative">
-                <AvatarImage src="https://picsum.photos/seed/me/400/400" />
-                <AvatarFallback className="text-4xl">JD</AvatarFallback>
+                <AvatarImage src={`https://picsum.photos/seed/${user?.uid}/400/400`} />
+                <AvatarFallback className="text-4xl">{user?.email?.[0] || 'G'}</AvatarFallback>
               </Avatar>
               <div className="absolute -bottom-2 -right-2 bg-accent p-3 rounded-2xl border-4 border-emerald-900 shadow-2xl rotate-12">
                 <Trophy className="w-8 h-8 text-white" />
@@ -55,26 +80,26 @@ export default function ProfilePage() {
             
             <div className="text-center md:text-left space-y-4 flex-1">
               <div className="flex flex-col md:flex-row md:items-center gap-4">
-                <h1 className="text-5xl font-black font-headline tracking-tighter uppercase">John Doe</h1>
+                <h1 className="text-5xl font-black font-headline tracking-tighter uppercase">{userData?.username || 'Guardian'}</h1>
                 <Badge className="bg-accent hover:bg-accent/90 text-white border-none px-4 py-1 text-sm font-black uppercase tracking-widest shadow-lg">
-                  Lvl 3 Planetary Hero
+                  Lvl {Math.floor((userData?.totalPoints || 0) / 200) + 1} Planetary Hero
                 </Badge>
               </div>
               
               <div className="flex flex-wrap justify-center md:justify-start gap-6 text-white/80 text-xs font-black uppercase tracking-widest">
                 <div className="flex items-center gap-2">
-                  <MapPin className="w-4 h-4 text-accent" /> Oregon Sector
+                  <MapPin className="w-4 h-4 text-accent" /> {userData?.sector || "Home Sector"}
                 </div>
                 <div className="flex items-center gap-2">
                   <Calendar className="w-4 h-4 text-accent" /> Cycle 01 Survivor
                 </div>
                 <div className="flex items-center gap-2">
-                  <Flame className="w-4 h-4 text-orange-400" /> 12 Day Streak
+                  <Flame className="w-4 h-4 text-orange-400" /> {userData?.streak || 0} Day Streak
                 </div>
               </div>
 
               <p className="max-w-lg text-white/90 font-medium text-lg leading-relaxed italic">
-                "Restoring the biosphere one sapling at a time. Specializing in urban permaculture and soil revitalization."
+                "{userData?.bio || "Restoring the biosphere one sapling at a time. Specializing in urban permaculture and soil revitalization."}"
               </p>
             </div>
 
@@ -93,7 +118,6 @@ export default function ProfilePage() {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
         <div className="md:col-span-2 space-y-10">
-          {/* Inventory/Skill Tree section */}
           <section>
             <div className="flex items-center justify-between mb-6">
               <h2 className="text-3xl font-black font-headline uppercase tracking-tight text-primary">Skill Masteries</h2>
@@ -124,7 +148,6 @@ export default function ProfilePage() {
             </div>
           </section>
 
-          {/* Activity Feed / Battle Log */}
           <section>
              <h2 className="text-3xl font-black font-headline uppercase tracking-tight text-primary mb-6">Mission Logs</h2>
              <div className="space-y-4">
@@ -152,7 +175,6 @@ export default function ProfilePage() {
           </section>
         </div>
 
-        {/* Side Stats Panel */}
         <div className="space-y-8">
           <Card className="border-4 border-primary/10 shadow-2xl relative overflow-hidden">
             <div className="absolute top-0 left-0 w-full h-2 bg-accent" />
@@ -163,15 +185,15 @@ export default function ProfilePage() {
             </CardHeader>
             <CardContent className="space-y-8">
               <div className="text-center relative">
-                <div className="text-7xl font-black text-primary tracking-tighter">450</div>
+                <div className="text-7xl font-black text-primary tracking-tighter">{userData?.totalPoints || 0}</div>
                 <div className="text-muted-foreground font-black text-xs uppercase tracking-[0.2em] -mt-2">XP POINTS</div>
               </div>
               <div className="space-y-2">
                 <div className="flex justify-between text-[10px] font-black uppercase tracking-widest text-muted-foreground">
-                  <span>Power Level 3</span>
-                  <span>150 XP to Next Rank</span>
+                  <span>Power Level {Math.floor((userData?.totalPoints || 0) / 200) + 1}</span>
+                  <span>{200 - ((userData?.totalPoints || 0) % 200)} XP to Next Rank</span>
                 </div>
-                <Progress value={75} className="h-4 rounded-full" />
+                <Progress value={((userData?.totalPoints || 0) % 200) / 2} className="h-4 rounded-full" />
               </div>
               <div className="bg-primary/5 p-4 rounded-xl border border-primary/10">
                 <p className="text-[10px] font-black uppercase tracking-widest text-center text-primary/60">Season 1 End Countdown</p>
@@ -191,23 +213,23 @@ export default function ProfilePage() {
                <div className="space-y-1">
                   <div className="flex justify-between items-center text-[10px] font-black uppercase tracking-widest text-white/60">
                     <span>CO2 Sequestered</span>
-                    <span className="text-accent">12.5 kg</span>
+                    <span className="text-accent">{(userData?.totalPoints || 0) / 100} kg</span>
                   </div>
-                  <Progress value={60} className="h-1.5 bg-white/10" />
+                  <Progress value={((userData?.totalPoints || 0) / 1000) * 100} className="h-1.5 bg-white/10" />
                </div>
                <div className="space-y-1">
                   <div className="flex justify-between items-center text-[10px] font-black uppercase tracking-widest text-white/60">
                     <span>Water Saved</span>
-                    <span className="text-accent">2,100 L</span>
+                    <span className="text-accent">{(userData?.totalPoints || 0) * 5} L</span>
                   </div>
-                  <Progress value={85} className="h-1.5 bg-white/10" />
+                  <Progress value={((userData?.totalPoints || 0) / 500) * 100} className="h-1.5 bg-white/10" />
                </div>
                <div className="space-y-1">
                   <div className="flex justify-between items-center text-[10px] font-black uppercase tracking-widest text-white/60">
                     <span>Waste Diverted</span>
-                    <span className="text-accent">45 kg</span>
+                    <span className="text-accent">{(userData?.totalPoints || 0) / 50} kg</span>
                   </div>
-                  <Progress value={40} className="h-1.5 bg-white/10" />
+                  <Progress value={((userData?.totalPoints || 0) / 2000) * 100} className="h-1.5 bg-white/10" />
                </div>
             </CardContent>
           </Card>

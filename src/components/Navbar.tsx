@@ -18,10 +18,10 @@ import { signOut } from "firebase/auth";
 
 const navItems = [
   { name: "Dashboard", href: "/", icon: Leaf },
-  { name: "Tasks", href: "/tasks", icon: Trophy },
-  { name: "Education", href: "/education", icon: BookOpen },
-  { name: "Leaderboard", href: "/leaderboard", icon: BarChart2 },
-  { name: "Profile", href: "/profile", icon: User },
+  { name: "Quests", href: "/tasks", icon: Trophy },
+  { name: "Skills", href: "/education", icon: BookOpen },
+  { name: "Ranking", href: "/leaderboard", icon: BarChart2 },
+  { name: "Sheet", href: "/profile", icon: User },
 ];
 
 export function Navbar() {
