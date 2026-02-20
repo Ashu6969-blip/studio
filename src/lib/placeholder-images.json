@@ -1,3 +1,40 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "tree-planting",
+      "description": "Person planting a small tree sapling",
+      "imageUrl": "https://images.unsplash.com/photo-1625758474222-92183cb2c02c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHx0cmVlJTIwcGxhbnRpbmd8ZW58MHx8fHwxNzcxNTk1NTU2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "tree planting"
+    },
+    {
+      "id": "water-conservation",
+      "description": "Drip irrigation system in a garden",
+      "imageUrl": "https://images.unsplash.com/photo-1611275164952-88c4b39d120c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx3YXRlciUyMGNvbnNlcnZhdGlvbnxlbnwwfHx8fDE3NzE1OTU1NTZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "water conservation"
+    },
+    {
+      "id": "composting",
+      "description": "Organic waste in a compost bin",
+      "imageUrl": "https://images.unsplash.com/photo-1751318391445-b1b4fc9397cb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxjb21wb3N0aW5nJTIwb3JnYW5pY3xlbnwwfHx8fDE3NzE1OTU1NTZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "composting organic"
+    },
+    {
+      "id": "natural-pest-control",
+      "description": "Ladybug on a leaf in a garden",
+      "imageUrl": "https://images.unsplash.com/photo-1593850684282-82029c1ac6be?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxuYXR1cmFsJTIwZmFybWluZ3xlbnwwfHx8fDE3NzE1OTU1NTZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "natural farming"
+    },
+    {
+      "id": "education-soil",
+      "description": "Healthy dark soil in hands",
+      "imageUrl": "https://images.unsplash.com/photo-1768712170805-e26512649f2f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxoZWFsdGh5JTIwc29pbHxlbnwwfHx8fDE3NzE1OTU1NTZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "healthy soil"
+    },
+    {
+      "id": "education-biodiversity",
+      "description": "Lush green diverse farm field",
+      "imageUrl": "https://images.unsplash.com/photo-1704452419411-cf0479b9badc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxmYXJtJTIwYmlvZGl2ZXJzaXR5fGVufDB8fHx8MTc3MTU5NTU1N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "farm biodiversity"
+    }
+  ]
 }

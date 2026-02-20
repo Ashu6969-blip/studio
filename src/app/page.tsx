@@ -103,14 +103,16 @@ export default function Dashboard() {
             </Link>
           </div>
           <Card className="overflow-hidden group cursor-pointer transition-all hover:shadow-lg">
-            <div className="relative h-48 w-full">
-              <Image 
-                src={featuredTask.image || ""} 
-                alt={featuredTask.title} 
-                fill 
-                className="object-cover transition-transform group-hover:scale-105"
-                data-ai-hint="sustainable farming composting"
-              />
+            <div className="relative h-48 w-full bg-muted">
+              {featuredTask.image && (
+                <Image 
+                  src={featuredTask.image} 
+                  alt={featuredTask.title} 
+                  fill 
+                  className="object-cover transition-transform group-hover:scale-105"
+                  data-ai-hint="sustainable farming composting"
+                />
+              )}
               <div className="absolute top-4 right-4 bg-accent text-white px-3 py-1 rounded-full text-sm font-bold shadow-lg">
                 +{featuredTask.points} Points
               </div>

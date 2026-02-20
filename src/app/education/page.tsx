@@ -43,6 +43,8 @@ const ARTICLES = [
 ];
 
 export default function EducationPage() {
+  const courseImage = PlaceHolderImages.find(img => img.id === "education-biodiversity")?.imageUrl;
+
   return (
     <div className="space-y-8 animate-fade-in">
       <header className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
@@ -69,13 +71,15 @@ export default function EducationPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {ARTICLES.map((item, i) => (
             <Card key={i} className="group overflow-hidden flex flex-col border-none shadow-sm hover:shadow-md transition-shadow bg-card">
-              <div className="relative h-48 w-full">
-                <Image 
-                  src={item.image || ""} 
-                  alt={item.title} 
-                  fill 
-                  className="object-cover transition-transform group-hover:scale-105"
-                />
+              <div className="relative h-48 w-full bg-muted">
+                {item.image && (
+                  <Image 
+                    src={item.image} 
+                    alt={item.title} 
+                    fill 
+                    className="object-cover transition-transform group-hover:scale-105"
+                  />
+                )}
                 <div className="absolute top-4 left-4">
                   <Badge variant="secondary" className="bg-white/90 backdrop-blur-sm text-primary font-bold">
                     {item.category}
@@ -118,13 +122,15 @@ export default function EducationPage() {
               <Button variant="outline" className="font-bold border-primary text-primary">View Curriculum</Button>
             </div>
           </div>
-          <div className="relative h-64 lg:h-80 w-full rounded-xl overflow-hidden shadow-xl rotate-1">
-             <Image 
-              src={PlaceHolderImages.find(img => img.id === "education-biodiversity")?.imageUrl || ""} 
-              alt="Course cover" 
-              fill 
-              className="object-cover"
-             />
+          <div className="relative h-64 lg:h-80 w-full rounded-xl overflow-hidden shadow-xl rotate-1 bg-muted">
+             {courseImage && (
+               <Image 
+                src={courseImage} 
+                alt="Course cover" 
+                fill 
+                className="object-cover"
+               />
+             )}
              <div className="absolute inset-0 bg-gradient-to-tr from-primary/40 to-transparent" />
           </div>
         </div>

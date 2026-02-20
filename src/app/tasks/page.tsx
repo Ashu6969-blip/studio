@@ -136,13 +136,15 @@ export default function TasksPage() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {TASKS.map((task) => (
           <Card key={task.id} className="group overflow-hidden flex flex-col transition-all hover:shadow-md border-primary/10">
-            <div className="relative h-40">
-              <Image 
-                src={task.image || ""} 
-                alt={task.title} 
-                fill 
-                className="object-cover group-hover:scale-105 transition-transform" 
-              />
+            <div className="relative h-40 bg-muted">
+              {task.image && (
+                <Image 
+                  src={task.image} 
+                  alt={task.title} 
+                  fill 
+                  className="object-cover group-hover:scale-105 transition-transform" 
+                />
+              )}
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
               <div className="absolute bottom-4 left-4 flex items-center gap-2">
                 <div className="bg-primary p-2 rounded-lg text-white">
